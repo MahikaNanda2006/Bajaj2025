@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Insurance PDF Query</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    label { display: block; margin-top: 1rem; }
+    textarea { width: 100%; height: 150px; margin-top: 0.5rem; }
+    #result { margin-top: 1.5rem; white-space: pre-wrap; background: #f0f0f0; padding: 1rem; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Insurance PDF Query</h1>
+
+  <form id="queryForm">
+    <label for="pdfFile">Select PDF file:</label>
+    <input type="file" id="pdfFile" name="file" accept="application/pdf" required />
+
+    <label for="query">Enter your query:</label>
+    <textarea id="query" name="query" placeholder="Type your question here..." required></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    const form = document.getElementById('queryForm');
+    const resultDiv = document.getElementById('result');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const fileInput = document.getElementById('pdfFile');
+      const queryInput = document.getElementById('query');
+
+      if (!fileInput.files.length) {
+        alert("Please select a PDF file.");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('file', fileInput.files[0]);
+      formData.append('query', queryInput.value);
+
+      resultDiv.textContent = "Processing...";
+
+      try {
+        const response = await fetch('http://localhost:8000/query-pdf', {
+  	method: 'POST',
+  	body: formData
+	});
+
+        });
+
+        if (!response.ok) {
+          const err = await response.json();
+          throw new Error(err.detail || 'Server error');
+        }
+
+        const data = await response.json();
+
+        // Format output nicely
+        let output = `Query: ${data.query}\n\nMatched Clauses:\n`;
+        data.matched_clauses.forEach((clause, i) => {
+          output += `Clause ${i + 1}:\n${clause}\n\n`;
+        });
+        output += `LLM Answer:\n${data.llm_answer}`;
+
+        resultDiv.textContent = output;
+      } catch (error) {
+        resultDiv.textContent = `Error: ${error.message}`;
+      }
+    });
+  </script>
+</body>
+</html>

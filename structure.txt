@@ -1,0 +1,21 @@
+Folder PATH listing for volume Windows
+Volume serial number is 642F-B5AF
+C:.
+¦   requirements.txt
+¦   structure.txt
+¦   temp_Bajaj_TrialDoc_1.pdf
+¦   
++---app
+    ¦   document_processor.py
+    ¦   llm_interface.py
+    ¦   main.py
+    ¦   models.py
+    ¦   route.py
+    ¦   vector_store.py
+    ¦   
+    +---__pycache__
+            document_processor.cpython-313.pyc
+            main.cpython-313.pyc
+            route.cpython-313.pyc
+            routes.cpython-313.pyc
+            
