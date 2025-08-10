@@ -7,3 +7,7 @@ python-docx
 faiss-cpu 
 pydantic 
 langchain 
+PyPDF2
+sentence-transformers
+google-generativeai
+
