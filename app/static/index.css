@@ -1,0 +1,94 @@
+/* Base */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5faff;
+  color: #003366;
+  margin: 2rem auto;
+  max-width: 700px;
+  padding: 1rem 2rem;
+  line-height: 1.5;
+}
+
+/* Headings */
+h1 {
+  color: #004080;
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+/* Form labels */
+label {
+  display: block;
+  margin: 1rem 0 0.5rem;
+  font-weight: 600;
+  color: #003366;
+}
+
+/* Inputs and textarea */
+input[type="file"],
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid #004080;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  background: #fff;
+  color: #003366;
+  transition: border-color 0.3s ease;
+}
+
+input[type="file"]:focus,
+textarea:focus {
+  border-color: #0073e6;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 115, 230, 0.5);
+}
+
+/* Button */
+button {
+  margin-top: 1.5rem;
+  background-color: #0059b3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.8rem 1.4rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.25s ease;
+}
+
+button:hover {
+  background-color: #004080;
+}
+
+/* Result box */
+#result {
+  margin-top: 2rem;
+  white-space: pre-wrap;
+  background: #e6f0ff;
+  border-left: 6px solid #004080;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #00264d;
+  min-height: 120px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  button {
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+  }
+}
